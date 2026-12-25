@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<title>CommandBar: ask your Mac anything</title>
+<meta name="description" content="A little bar for your Mac that finds files, does sums, reads your screen and asks your favourite AI.">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="logo" href="index.html"><img src="media/icon.svg" alt="">CommandBar</a><a href="features.html">Features</a><a href="index.html#price">Price</a><a href="index.html#questions">Questions</a><a class="buy" href="download.html">Download now</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w1" viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="currentColor" d="M0 400V95C220 35 430 45 700 85S1190 125 1440 48V400Z"/></symbol><symbol id="w2" viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="currentColor" d="M0 400V120C260 175 470 160 740 118S1220 85 1440 150V400Z"/></symbol><symbol id="w3" viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="currentColor" d="M0 400V200C240 140 500 150 760 188S1230 215 1440 160V400Z"/></symbol><symbol id="w4" viewBox="0 0 1440 400" preserveAspectRatio="none"><path fill="currentColor" d="M0 400V212C280 250 520 245 780 215S1240 200 1440 240V400Z"/></symbol></svg>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Ask your Mac anything</h1>
+  <p class="lead">Press <span class="key">⌘</span> <span class="key">Space</span> and type what you need. That’s the whole idea.</p>
+  <div class="cta"><a class="btn" href="download.html" id="get">Download now</a><a class="btn quiet" href="#film-title">Watch the film</a></div>
+  <div class="demo" id="demo">
+    <div class="bar" id="bar"><div class="in">
+      <div class="top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M15.6 15.6L22 22"/></svg><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-label="Try CommandBar" placeholder="Search, or press Tab for your clipboard" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="140"><button type="button" data-info="mic" aria-label="About voice"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="1.5" width="6" height="10.5" rx="3"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5v3M7 18.5h6"/></svg></button><button type="button" data-info="clock" aria-label="Show what you asked here"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 8A7.7 7.7 0 1 1 3 12.8M2 5v3.5h3.5M10 5.8V10l2.6 2"/></svg></button><button type="button" data-info="chat" aria-label="About chats"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3.5V14H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM6 7h8M6 10h5"/></svg></button></div>
+      <div class="list" id="list" role="listbox" aria-label="Results"></div>
+    </div></div>
+    <p class="tries"><button type="button" data-try="where do I download this?">where do I download this?</button><button type="button" data-try="summarise this page">summarise this page</button><button type="button" data-try="100 usd to myr">100 usd to myr</button><button type="button" data-try="">my clipboard</button></p>
+    <span id="say" aria-live="polite" style="position:absolute;clip-path:inset(50%)"></span>
+  </div></div>
+  <div class="flow" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#a9c9e8"><use href="#w1"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#5f82b3"><use href="#w2"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#2b3a5e"><use href="#w3"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#14161c"><use href="#w4"/></svg></div>
+</section>
+
+<section class="film"><div class="wrap"><h2 id="film-title">See it in half a minute</h2>
+  <div class="stage"><canvas id="glow" width="48" height="27" aria-hidden="true"></canvas><div class="frame"><video id="film" src="media/film.mp4?v=3" poster="media/poster.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" aria-label="A short film of CommandBar opening apps, calculating, answering a question, reading the screen and pointing at a button"></video><button class="btn sound" id="sound" type="button">Play Sound</button></div></div><a class="btn light" id="all" href="features.html">See every feature</a></div></section>
+<div class="flow" style="background:#14161c" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#2b3a5e"><use href="#w1"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#7496c6"><use href="#w2"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#b7d0ea"><use href="#w3"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#d9e9f6"><use href="#w4"/></svg></div>
+
+<section class="ai"><div class="wrap"><h2 data-rise>Bring your own AI. The possibilities are endless.</h2><p class="lead" data-rise>Add a key from Claude, OpenAI, Google Gemini or OpenRouter, and switch between them whenever you like. OpenRouter alone opens up hundreds of models.</p>
+  <div class="plug"><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>OpenRouter</span></div></div></section>
+<div class="flow" style="background:#d9e9f6" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#e1eef8"><use href="#w1"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#eaf3fb"><use href="#w2"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#f4f9fd"><use href="#w3"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#fff"><use href="#w4"/></svg></div>
+
+<section class="versus" id="siri"><div class="wrap"><h2 data-rise>Much of what you'd ask Siri AI, answered by the AI you pick</h2><p class="lead">It also works on Macs that Siri AI doesn't. For sending messages and running your apps, keep Siri around.</p>
+  <div class="table" data-rise><table><thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">What it does</span></th><th scope="col">CommandBar</th><th scope="col">Siri AI</th></tr></thead><tbody>
+  <tr><th scope="row">Answers questions about what's on your screen</th><td class="yes" data-by="CommandBar">Yes</td><td data-by="Siri AI">Yes</td></tr>
+  <tr><th scope="row">Looks things up and helps you write</th><td class="yes" data-by="CommandBar">Yes</td><td data-by="Siri AI">Yes</td></tr>
+  <tr><th scope="row">Which AI answers</th><td class="yes" data-by="CommandBar">Claude, OpenAI, Gemini or any OpenRouter model</td><td data-by="Siri AI">Apple's, with a ChatGPT extension in some regions</td></tr>
+  <tr><th scope="row">Macs it runs on</th><td class="yes" data-by="CommandBar">macOS 14 or later, Intel or Apple silicon</td><td data-by="Siri AI">macOS 27 on Macs that support Apple Intelligence</td></tr>
+  <tr><th scope="row">Sends messages and takes actions in your apps</th><td data-by="CommandBar">No</td><td class="yes" data-by="Siri AI">Yes</td></tr>
+  <tr><th scope="row">Price</th><td class="yes" data-by="CommandBar">Free for now, plus what your AI charges</td><td data-by="Siri AI">Comes with the Mac</td></tr></tbody></table></div>
+  <p class="note">Based on Apple's own pages in December 2026. Siri is a trademark of Apple Inc.</p></div></section>
+
+<section class="price" id="price"><div class="wrap"><div class="ticket" data-rise><div><h2>Free to download for now</h2><ul><li><a href="features.html">All the features</a>. Google accounts come later</li><li>No account and no subscription to us</li><li>Your keys, saved chats and clipboard history are kept on your Mac, not with us</li></ul></div>
+  <div class="buyside"><div class="now"><span>Free</span></div><a class="btn" href="download.html">Download now</a><p class="fine">For Macs with macOS 14 or later. AI services charge separately for what you use.</p></div></div></div></section>
+
+<section class="wrap faq" id="questions"><h2>Questions</h2><div>
+  <details open><summary>Do I need an AI account?</summary><p>Not for files, apps, sums, currencies or your clipboard. For questions, rewriting and anything about your screen, connect one AI in Settings. A key from OpenAI, Gemini, OpenRouter or Claude works.</p></details>
+  <details><summary>Can I use my ChatGPT or Claude subscription?</summary><p>Not at the moment. You need an API key, which is billed separately from those plans, and you pay only for what you use.</p></details>
+  <details><summary>What happens to what's on my screen?</summary><p>CommandBar looks only when you ask about your screen, unless you switch on sharing it with every question. What it reads goes to the AI you chose, to answer you. We never receive it.</p></details>
+  <details><summary>Does it replace Spotlight?</summary><p>Only while it's running, and only if you want it to. Quit CommandBar and <span class="key">⌘</span> <span class="key">Space</span> opens Spotlight again.</p></details>
+  <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 14 or later, with Apple silicon or Intel. There is no Windows version.</p></details>
+</div></section>
+</main>
+<footer><div class="flow" style="background:#fff" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#cfe0f2"><use href="#w1"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#7496c6"><use href="#w2"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#2b3a5e"><use href="#w3"/></svg><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="color:#14161c"><use href="#w4"/></svg></div><div class="wrap"><h2>Two keys away from an answer</h2><a class="btn" href="download.html">Download now</a></div>
+<nav aria-label="Footer"><a href="features.html">Features</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="legal.html#help">Help</a></nav></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
