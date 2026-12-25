@@ -85,12 +85,12 @@
     [/siri/, ".versus table", "The comparison is here"], [/feature|what can|google|gmail|drive|calendar/, "#all", "Every feature is here"], [/question|faq|help/, "#questions h2", "Questions are here"]
   ];
   const FACTS = [
-    [/\b(pric|cost|how much)/, () => "It is free to download for now. Your AI service charges separately for what you use."],
+    [/\b(pric|cost|how much)/, () => "It is free to download for now. You bring your own AI: a Claude plan, a ChatGPT plan (beta), or a key."],
     [/\bintel|which mac|what mac|macos|old mac/, () => "Any Mac with macOS 14 or later, with Apple silicon or Intel."], [/windows|\bpc\b|iphone|ipad|android/, () => "It is only for the Mac."],
     [/siri/, () => "Both can answer questions about your screen, look things up and help you write. With CommandBar you pick the AI. Siri AI can also send messages and take actions in your apps, which CommandBar doesn't do."],
     [/private|privacy|safe|my data|see my screen/, () => "Your keys, saved chats and clipboard history are kept on your Mac. When you ask the AI something, what it needs to answer goes to the service you connected. Nothing comes to us."],
     [/google|gmail|\bdrive\b|calendar|microsoft|outlook/, () => "You will be able to connect more than one Google account and search Gmail, Drive and Calendar in all of them at once. It switches on in the download once Google has approved the app. Microsoft accounts are coming soon."],
-    [/which ai|api key|chatgpt|claude|gemini|openai|openrouter/, () => "It works with a key from Claude, OpenAI, Gemini or OpenRouter. ChatGPT and Claude subscriptions don't work at the moment."],
+    [/which ai|api key|subscription|my plan|chatgpt|claude|gemini|openai|openrouter/, () => "It works with a Claude subscription, or with a key from OpenAI, Claude, Gemini or OpenRouter. ChatGPT subscriptions are in beta and may not connect for everyone yet."],
     [/commandbar|what (is|does) (this|it)\b/, () => "CommandBar is a bar for your Mac that opens with Command+Space. It finds apps and files, does sums, keeps what you copied, reads your screen when you ask, and passes questions to the AI you choose."]
   ];
   let ringOff;
@@ -113,7 +113,7 @@
     bar.classList.remove("working"); show([{ answer, note }]); say.textContent = answer.join(" ");
   }
   const readPage = q => ask(q, ["CommandBar is a bar for your Mac. Press Command+Space to find files, do sums, reuse things you copied, or ask the AI you choose about what is on your screen.",
-    `It is free for now, runs on macOS 14 or later, and needs an API key for the AI features.`], "Written in advance for this demo. The app reads whichever window you are in.", 1900);
+    `It is free for now, runs on macOS 14 or later, and uses your own AI plan or key for the AI features.`], "Written in advance for this demo. The app reads whichever window you are in.", 1900);
   const noAI = q => ask(q, ["In the app, the AI you connected would answer that right here, and search the web first if it needed to.", "This demo has no AI behind it, so it won't pretend to know."], "Try a sum, “where do I download this?” or “summarise this page”.");
 
   // MARK: what you typed

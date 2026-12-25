@@ -85,6 +85,7 @@ p { text-wrap: pretty; } a { color: inherit; } img, svg, video { display: block;
 .wave { display: flex; align-items: center; gap: 6px; height: 74px; } .wave i { width: 6px; height: 100%; border-radius: 9px; background: var(--ink); animation: wave .9s ease-in-out infinite alternate; } @keyframes wave { from { transform: scaleY(.2); } }
 
 /* Features page: each picture plays by itself while it is on screen (features.js); as written here it shows the end */
+.tag { display: inline-block; background: var(--ink); color: #fff; font-size: 15px; padding: 6px 14px; border-radius: 99px; margin: 0 0 18px; }
 .fhero h1 { font-size: clamp(40px, 6vw, 72px); } .fhero .lead { max-width: 36em; }
 .soon { margin: 30px auto 0; text-align: center; color: #3f4657; font-size: 17px; } .soon b { font-weight: 600; color: var(--ink); } .more .soon { font-size: 15px; color: var(--soft); }
 .gdemo { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 22px; align-items: start; max-width: 940px; margin: 44px auto 0; text-align: left; font-family: var(--mac); }
