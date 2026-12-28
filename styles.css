@@ -148,3 +148,6 @@ footer { background: var(--ink); color: #fff; text-align: center; } footer h2 { 
 }
 @media (max-width: 480px) { #d-read .bar, #d-point .bar { width: 86%; } .gdemo .row { gap: 10px; padding: 7px 12px; } .gdemo .accts { padding: 16px; } .acct { padding: 7px 10px; } .show .typed { font-size: 15.5px; } .film .sound { top: auto; bottom: 8px; right: 8px; padding: 0 16px; font-size: 14px; } .bar .top { padding-left: 18px; } .bar input { font-size: 18px; } .bar .top button:not(:last-child) { display: none; } .sheet .seg button { padding: 0 8px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+/* Coming soon: buttons that do nothing yet */
+.nav .buy[aria-disabled=true], .nav .buy[aria-disabled=true]:hover, .btn[aria-disabled=true], .btn[aria-disabled=true]:hover, .buyside .btn[aria-disabled=true], .buyside .btn[aria-disabled=true]:hover, footer .btn[aria-disabled=true], footer .btn[aria-disabled=true]:hover { background: #d5d9e2; color: #4c5160; cursor: not-allowed; }
