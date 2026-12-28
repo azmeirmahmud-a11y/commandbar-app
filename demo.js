@@ -163,7 +163,6 @@
   $$("[data-info]").forEach(b => b.onclick = () => {
     start(); input.value = "";
     if (b.dataset.info === "mic") tell(`Hold ${pc() ? "Alt+Space" : "Option+Command"} and talk`, "In the app, your words appear in the bar as you speak");
-    else if (b.dataset.info === "chat") tell("Chats are saved in the app", "Pick one up later, or open it in its own window");
     else if (asked.length) show(asked.slice(0, 5).map(q => ({ icon: I.chat, title: q, sub: "Asked just now", run: () => { input.value = q; search(); } })));
     else tell("Nothing asked yet", "What you ask here is listed until you leave the page");
   });

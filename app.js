@@ -93,3 +93,7 @@ if (!calm && "IntersectionObserver" in window) {
   const seen = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle("away", !e.isIntersecting)));
   $$(".flow, footer").forEach(e => seen.observe(e));
 }
+
+// The page's own colour follows the footer: it shows below the page in iPhone Safari
+const foot = $("footer .giant") && $("footer");
+if (foot && "IntersectionObserver" in window) new IntersectionObserver(([e]) => document.documentElement.classList.toggle("end", e.isIntersecting)).observe(foot);
