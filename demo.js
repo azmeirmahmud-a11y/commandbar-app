@@ -13,6 +13,13 @@
     app: icon('<rect x="3" y="3" width="14" height="14" rx="4"/>'), aim: icon('<circle cx="10" cy="10" r="6.5"/><path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4"/>'),
     page: icon('<path d="M5 2.5h7l3.5 3.5v11.5H5zM8 10h5M8 13h5"/>'), clip: icon('<path d="M7 3H4.5v14h11V3H13M7 1.800h6v3H7z"/>')
   };
+  const pc = () => isWindows(), box = () => pc() ? "PC" : "Mac", ret = () => pc() ? "Enter" : "Return", keys = () => pc() ? "Alt+Space" : "Command+Space";
+  // The three questions under the bar, with answers written in advance
+  const SHOWN = {
+    "where do i export this?": () => [{ icon: I.aim, title: "File, then Export", sub: "In the app, a ring lands on it. You do the clicking." }],
+    "find the budget pdf": () => [{ icon: I.page, title: "Budget 2027.pdf", sub: `In Documents. ${ret()} opens it.` }],
+    "make this email friendlier": () => [{ answer: ["Hi Sam, thanks for waiting. The budget is ready for you."], note: "An example. The app rewrites the words you highlight." }]
+  };
   const clips = [["12 Jalan Bunga Raya, Ipoh", "Mail, 2 min. ago"], ["Invoice 2041 is attached", "Mail, 1 hr. ago"], ["See you at 7", "Messages, 3 hr. ago"]];
   const asked = [];
   let items = [], on = 0, run = 0, touched = false;
@@ -67,31 +74,32 @@
     { s: 1, min: 60, h: 3600, day: 86400, week: 604800 }, { kb: 1e3, mb: 1e6, gb: 1e9, tb: 1e12 }
   ];
   const ALSO = { metre: "m", meter: "m", kilometre: "km", kilometer: "km", centimetre: "cm", centimeter: "cm", inch: "in", inches: "in", '"': "in", foot: "ft", feet: "ft", yard: "yd", mile: "mi", gram: "g", kilo: "kg", kilogram: "kg", ounce: "oz", pound: "lb", stone: "st", litre: "l", liter: "l", gallon: "gal", second: "s", sec: "s", minute: "min", mins: "min", hour: "h", hr: "h", rm: "MYR", ringgit: "MYR", dollar: "USD", $: "USD", euro: "EUR", yen: "JPY", quid: "GBP" };
-  const unit = u => ALSO[u] || ALSO[u.replace(/s$/, "")] || (UNITS.some(g => u in g) || RATES[u.toUpperCase()] ? u : u.replace(/s$/, ""));
+  const also = u => Object.hasOwn(ALSO, u) && ALSO[u];
+  const unit = u => also(u) || also(u.replace(/s$/, "")) || (UNITS.some(g => Object.hasOwn(g, u)) || RATES[u.toUpperCase()] ? u : u.replace(/s$/, ""));
   function convert(q) {
     const m = /^(rm|\$)?\s*(-?[\d,]*\.?\d+)\s*°?\s*([a-z$"]*)\s+(?:to|in|into|as)\s+°?([a-z$"]+)\??$/i.exec(q.trim()); if (!m) return null;
     const v = +m[2].replace(/,/g, ""), a = unit((m[3] || m[1] || "").toLowerCase()), b = unit(m[4].toLowerCase()), A = a.toUpperCase(), B = b.toUpperCase();
     if (RATES[A] && RATES[B]) return { over: `${num(v)} ${A} =`, title: (v / RATES[A] * RATES[B]).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + B, sub: "An example rate. The app fetches a current one.", big: true };
     const T = { c: "C", celsius: "C", f: "F", fahrenheit: "F" };
-    if (T[a] && T[b]) return { over: `${num(v)} °${T[a]} =`, title: num(T[a] === T[b] ? v : T[a] === "C" ? v * 9 / 5 + 32 : (v - 32) * 5 / 9, 2) + " °" + T[b], sub: "Return to copy", big: true };
-    const g = UNITS.find(g => a in g && b in g);
-    return g ? { over: `${num(v)} ${a} =`, title: num(v * g[a] / g[b]) + " " + b, sub: "Return to copy", big: true } : null;
+    if (T[a] && T[b]) return { over: `${num(v)} °${T[a]} =`, title: num(T[a] === T[b] ? v : T[a] === "C" ? v * 9 / 5 + 32 : (v - 32) * 5 / 9, 2) + " °" + T[b], sub: `${ret()} to copy`, big: true };
+    const g = UNITS.find(g => Object.hasOwn(g, a) && Object.hasOwn(g, b));
+    return g ? { over: `${num(v)} ${a} =`, title: num(v * g[a] / g[b]) + " " + b, sub: `${ret()} to copy`, big: true } : null;
   }
 
   // MARK: this page
   const PLACES = [
-    [/pric|cost|how much/, ".price .now", "The price is here"],
-    [/buy|pay|purchase|order|get (it|this)|download|install/, "#get", "The download is coming soon"], [/film|video|watch/, "#sound,#film", "Play the film here"],
-    [/siri/, ".versus table", "The comparison is here"], [/feature|what can|google|gmail|drive|calendar/, "#all", "Every feature is here"], [/question|faq|help/, "#questions h2", "Questions are here"]
+    [/pric|cost|how much/, "#price h2", "The price is here"],
+    [/buy|pay|purchase|order|get (it|this)|download|install/, "[data-get]", "The download is coming soon"], [/film|video|watch/, "#sound,#film", "Play the film here"],
+    [/siri/, "#siri", "The comparison is here"], [/windows|\bpc\b/, "#when table", "Mac and Windows, side by side"], [/feature|what can|google|gmail|drive|calendar/, "#all", "Every feature is here"], [/question|faq|help/, "#questions h2", "Questions are here"]
   ];
   const FACTS = [
     [/\b(pric|cost|how much)/, () => "The download is coming soon: CommandBar is still in testing. You bring your own AI: a Claude plan, a ChatGPT plan (beta), or a key."],
-    [/\bintel|which mac|what mac|macos|old mac/, () => "Any Mac with macOS 14 or later, with Apple silicon or Intel."], [/windows|\bpc\b|iphone|ipad|android/, () => "It is only for the Mac."],
+    [/\bintel|which mac|what mac|macos|old mac/, () => "Any Mac with macOS 14 or later, with Apple silicon or Intel. A Windows version is planned."], [/windows|\bpc\b/, () => "A Windows version is planned. It starts with the main features: files, apps, clipboard, talking, the ring and your choice of AI."], [/iphone|ipad|android/, () => "It is for computers: the Mac first, and Windows after that."],
     [/siri/, () => "Both can answer questions about your screen, look things up and help you write. With CommandBar you pick the AI. Siri AI can also send messages and take actions in your apps, which CommandBar doesn't do."],
-    [/private|privacy|safe|my data|see my screen/, () => "Your keys, saved chats and clipboard history are kept on your Mac. When you ask the AI something, what it needs to answer goes to the service you connected. Nothing comes to us."],
+    [/private|privacy|safe|my data|see my screen/, () => "Your keys, saved chats and clipboard history stay on your computer. When you ask the AI something, what it needs to answer goes to the service you connected. Nothing comes to us."],
     [/google|gmail|\bdrive\b|calendar|microsoft|outlook/, () => "You will be able to connect more than one Google account and search Gmail, Drive and Calendar in all of them at once. It switches on once Google has approved the app. Microsoft accounts are coming soon."],
-    [/which ai|api key|subscription|my plan|chatgpt|claude|gemini|openai|openrouter/, () => "It works with a Claude subscription, or with a key from OpenAI, Claude, Gemini or OpenRouter. ChatGPT subscriptions are in beta and may not connect for everyone yet."],
-    [/commandbar|what (is|does) (this|it)\b/, () => "CommandBar is a bar for your Mac that opens with Command+Space. It finds apps and files, does sums, keeps what you copied, reads your screen when you ask, and passes questions to the AI you choose."]
+    [/which ai|api key|subscription|my plan|chatgpt|claude|gemini|openai|openrouter|groq|mistral|deepseek|grok|ollama|lm studio/, () => "It works with a Claude subscription, or with a key from OpenAI, Claude, Gemini, OpenRouter, Groq, Mistral, DeepSeek or Grok. Ollama and LM Studio run on your own computer. ChatGPT subscriptions are in beta and may not connect for everyone yet."],
+    [/commandbar|what (is|does) (this|it)\b/, () => `CommandBar is a bar for your ${box()} that opens with ${keys()}. It finds apps and files, does sums, keeps what you copied, reads your screen when you ask, and passes questions to the AI you choose.`]
   ];
   let ringOff;
   function point([, sel, label]) {
@@ -112,30 +120,31 @@
     await wait(ms); if (me !== run) return;
     bar.classList.remove("working"); show([{ answer, note }]); say.textContent = answer.join(" ");
   }
-  const readPage = q => ask(q, ["CommandBar is a bar for your Mac. Press Command+Space to find files, do sums, reuse things you copied, or ask the AI you choose about what is on your screen.",
-    `It is in testing and coming soon. It runs on macOS 14 or later, and uses your own AI plan or key for the AI features.`], "Written in advance for this demo. The app reads whichever window you are in.", 1900);
+  const readPage = q => ask(q, [`CommandBar is a bar for your ${box()}. Press ${keys()} to find files, reuse things you copied, or ask the AI you choose about what is on your screen.`,
+    "The Mac version is in testing and coming soon. A Windows version is planned. Both use your own AI plan or key for the AI features."], "Written in advance for this demo. The app reads whichever window you are in.", 1900);
   const noAI = q => ask(q, ["In the app, the AI you connected would answer that right here, and search the web first if it needed to.", "This demo has no AI behind it, so it won't pretend to know."], "Try a sum, “where do I download this?” or “summarise this page”.");
 
   // MARK: what you typed
-  const APPS = "App Store,Calculator,Calendar,Contacts,Finder,Mail,Maps,Messages,Music,Notes,Photos,Preview,Reminders,Safari,System Settings,Terminal".split(",");
+  const APPS = "App Store,Calculator,Calendar,Contacts,Finder,Mail,Maps,Messages,Music,Notes,Photos,Preview,Reminders,Safari,System Settings,Terminal".split(","), WINAPPS = "Calculator,Calendar,Clock,File Explorer,Microsoft Edge,Notepad,Paint,Photos,Settings,Snipping Tool,Terminal".split(",");
   const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
   function clipboard() {
     input.value = ""; run++; bar.classList.remove("working");
-    show(clips.map(([t, sub]) => ({ icon: I.clip, title: t, sub: sub + ".  Return: copy", run: async () => tell(await copy(t) ? "Copied" : "Your browser didn't allow copying", t, I.clip) })));
+    show(clips.map(([t, sub]) => ({ icon: I.clip, title: t, sub: sub + `.  ${ret()}: copy`, run: async () => tell(await copy(t) ? "Copied" : "Your browser didn't allow copying", t, I.clip) })));
     say.textContent = "Clipboard, " + clips.length + " items";
   }
   function search() {
     run++; bar.classList.remove("working");
     const q = input.value.trim(), l = q.toLowerCase(); if (!q) return show([]);
-    const out = [], v = calc(q), c = v == null ? convert(q) : { over: q.replace(/=\s*$/, "").trim() + " =", title: num(v), sub: "Return to copy the answer and keep calculating", big: true };
+    if (Object.hasOwn(SHOWN, l)) return show(SHOWN[l]());
+    const out = [], v = calc(q), c = v == null ? convert(q) : { over: q.replace(/=\s*$/, "").trim() + " =", title: num(v), sub: `${ret()} to copy the answer and keep calculating`, big: true };
     if (c) out.push({ ...c, run: async () => { const ok = await copy(c.title); if (v != null) { input.value = String(+v.toPrecision(12)); search(); } else { items[on].sub = ok ? "Copied" : "Your browser didn't allow copying"; show(items, on); } } });
-    if (!c) APPS.filter(a => a.toLowerCase().split(" ").some(w => w.startsWith(l)) || a.toLowerCase().startsWith(l)).slice(0, 3).forEach(a =>
-      out.push({ icon: I.app, title: a, sub: "Open application", run: () => tell("On your Mac, this opens " + a, "A web page isn't allowed to open your apps", I.app) }));
+    if (!c) (pc() ? WINAPPS : APPS).filter(a => a.toLowerCase().split(" ").some(w => w.startsWith(l)) || a.toLowerCase().startsWith(l)).slice(0, 3).forEach(a =>
+      out.push({ icon: I.app, title: a, sub: "Open application", run: () => tell(`On your ${box()}, this opens ` + a, "A web page isn't allowed to open your apps", I.app) }));
     const fact = FACTS.find(f => f[0].test(l)), place = /\b(where|how do i|how can i|show me|find|point|take me)\b/.test(l) && PLACES.find(p => p[0].test(l));
-    if (place) out.push({ icon: I.aim, title: "Point it out on this page", sub: "Return and a ring shows you where", run: () => point(place) });
-    if (/summar|tl;?dr|this page|read (this|my screen)|my screen/.test(l)) out.push({ icon: I.page, title: "Summarise this page", sub: "Return to read what's on the screen", run: () => readPage(q) });
+    if (place) out.push({ icon: I.aim, title: "Point it out on this page", sub: `${ret()} and a ring shows you where`, run: () => point(place) });
+    if (/summar|tl;?dr|this page|read (this|my screen)|my screen/.test(l)) out.push({ icon: I.page, title: "Summarise this page", sub: `${ret()} to read what's on the screen`, run: () => readPage(q) });
     if (q.length > 1) {
-      out.push({ icon: I.chat, title: "Ask AI: " + q, sub: "Return to get an answer", run: () => fact ? ask(q, [fact[1]()], "Answered from this page.") : noAI(q) });
+      out.push({ icon: I.chat, title: "Ask AI: " + q, sub: `${ret()} to get an answer`, run: () => fact ? ask(q, [fact[1]()], "Answered from this page.") : noAI(q) });
       out.push({ icon: I.web, title: "Search the web for " + q, sub: "google.com", run: () => open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank", "noopener") });
     }
     show(out);
@@ -153,7 +162,7 @@
   document.addEventListener("copy", () => { const t = String(getSelection()).trim().slice(0, 120); if (t) clips.unshift([t, "This page, just now"]); });
   $$("[data-info]").forEach(b => b.onclick = () => {
     start(); input.value = "";
-    if (b.dataset.info === "mic") tell("Press Option+Command and talk", "In the app, your words appear in the bar as you speak");
+    if (b.dataset.info === "mic") tell(`Hold ${pc() ? "Alt+Space" : "Option+Command"} and talk`, "In the app, your words appear in the bar as you speak");
     else if (b.dataset.info === "chat") tell("Chats are saved in the app", "Pick one up later, or open it in its own window");
     else if (asked.length) show(asked.slice(0, 5).map(q => ({ icon: I.chat, title: q, sub: "Asked just now", run: () => { input.value = q; search(); } })));
     else tell("Nothing asked yet", "What you ask here is listed until you leave the page");
@@ -165,6 +174,8 @@
     if (me === run) search();
   });
 
+  addEventListener("os", () => { if (touched) clear(); });
+
   // Plays by itself until someone uses it
   function start() { if (!touched) { touched = true; clear(); } }
   bar.addEventListener("pointerdown", e => { if (e.target.closest(".row")) touched = true; else start(); }); input.addEventListener("focus", start);
@@ -173,7 +184,7 @@
     if (calm) return;
     await wait(1200);
     for (let n = 0; !touched; n++) {
-      const q = ["15% of 240", "cal", "12 km to miles", "summarise this page"][n % 4];
+      const q = ["Where do I export this?", "Find the budget PDF", "Make this email friendlier", "summarise this page"][n % 4];
       input.value = ""; show([]);
       for (const ch of q) { if (touched) return; input.value += ch; await wait(55); }
       if (touched) return; search();

@@ -5,7 +5,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let saved; try { saved = localStorage.getItem("currency"); } catch {}
 const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const wanted = new URLSearchParams(location.search).get("currency") || saved;
-let currency = S.price[wanted] ? wanted : ["Asia/Kuala_Lumpur", "Asia/Kuching"].includes(here) ? "MYR" : "USD";
+let currency = wanted && Object.hasOwn(S.price, wanted) ? wanted : ["Asia/Kuala_Lumpur", "Asia/Kuching"].includes(here) ? "MYR" : "USD";
 
 function showCurrency() {
   const p = S.price[currency];
@@ -32,15 +32,29 @@ $$("[data-email]").forEach(e => { if (S.email) { e.href = "mailto:" + S.email; e
 const dl = $("#download");
 if (dl) { const ok = /^https:\/\//.test(S.download); $("#nofile").hidden = ok; dl.setAttribute("aria-disabled", !ok); if (ok) dl.href = S.download; }
 
-// The download page starts the download by itself when you came from a Download button, on a Mac
-const dmg = $("#dmg");
-if (dmg) {
-  const mac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2;   // an iPad also calls itself a Mac
-  if (!mac) $("#how").textContent = "CommandBar is only for the Mac. Open this page on one to install it.";
-  else if (document.referrer.startsWith(location.origin) && performance.getEntriesByType("navigation")[0]?.type === "navigate") {
-    $("h1").textContent = "Your download is starting"; dmg.textContent = "Download again"; setTimeout(() => dmg.click(), 600);
-  }
-}
+// The Mac and Windows switch. The words themselves are swapped by styles.css
+const isWindows = () => document.documentElement.dataset.os === "windows";
+const showPick = () => $$("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === document.documentElement.dataset.os));
+$$("[data-pick]").forEach(b => b.onclick = () => {
+  document.documentElement.dataset.os = b.dataset.pick;
+  try { localStorage.setItem("os", b.dataset.pick); } catch {}
+  showPick(); dispatchEvent(new Event("os"));
+});
+showPick();
+
+// Downloads: each version switches on by itself once it has an address in config.js
+const out = os => /^https:\/\//.test(S.release[os]), names = { mac: "Mac", windows: "Windows" };
+const isOut = os => os === "any" ? out("mac") || out("windows") : out(os);
+$$("[data-get]").forEach(e => { const os = e.dataset.get; if (!out(os)) return; e.href = S.release[os]; e.removeAttribute("role"); e.removeAttribute("aria-disabled"); e.textContent = "Download for " + names[os]; });
+$$("[data-soon]").forEach(e => e.hidden = isOut(e.dataset.soon)); $$("[data-live]").forEach(e => e.hidden = !isOut(e.dataset.live));
+
+// On a phone, the dots under the swiped cards follow along
+const four = $("#four");
+if (four) four.addEventListener("scroll", () => {
+  const most = four.scrollWidth - four.clientWidth; if (most < 1) return;
+  const n = Math.round(four.scrollLeft / most * (four.children.length - 1));
+  $$(".dotrow i").forEach((d, i) => d.classList.toggle("on", i === n));
+}, { passive: true });
 
 // Sections rise in as you reach them
 if (!calm && "IntersectionObserver" in window) {
@@ -74,8 +88,8 @@ if (film) {
   film.addEventListener("playing", () => { if (!glowing) { glowing = true; requestAnimationFrame(glow); } });
 }
 
-// The waves between sections drift only while you can see them
-if (!calm) {
-  const seen = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle("live", e.isIntersecting)));
-  $$(".flow").forEach(e => seen.observe(e));
+// The waves and the light in the footer move only while you can see them
+if (!calm && "IntersectionObserver" in window) {
+  const seen = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle("away", !e.isIntersecting)));
+  $$(".flow, footer").forEach(e => seen.observe(e));
 }

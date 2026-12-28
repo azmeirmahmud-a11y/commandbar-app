@@ -16,6 +16,10 @@ window.SITE = {
     MYR: "FPX online banking, DuitNow QR and cards"
   },
 
+  // Where each version is downloaded. While one is empty, its buttons say "Coming soon".
+  // Mac, when ready: https://github.com/azmeirmahmud-a11y/commandbar-app/releases/latest/download/CommandBar.dmg
+  release: { mac: "", windows: "" },
+
   download: "",   // address of CommandBar.dmg, shown on the thank-you page
   email: ""      // where customers can reach you
 };
