@@ -3,7 +3,7 @@
   let os = new URLSearchParams(location.search).get("os");
   try { os = os || localStorage.getItem("os"); } catch {}
   if (os !== "mac" && os !== "windows") os = /Windows/.test(navigator.userAgent) ? "windows" : "mac";
-  document.documentElement.dataset.os = os;
+  document.documentElement.dataset.os = document.documentElement.dataset.only || os;   // the pages for one computer say which
 })();
 
 // Addresses without .html: /features, not /features.html. GitHub Pages answers both, so an old link still opens and is tidied here

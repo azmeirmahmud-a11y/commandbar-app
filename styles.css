@@ -142,6 +142,12 @@ html[data-os=windows] .for-mac, html:not([data-os=windows]) .for-win { display: 
 table { width: 100%; border-collapse: collapse; text-align: left; } th, td { padding: 17px 14px 17px 0; vertical-align: top; border-bottom: 1px solid var(--line); } tr:last-child > * { border: 0; } thead th { font: 500 21px var(--head); } tbody th { font-weight: 500; width: 36%; } td { width: 32%; color: var(--soft); } td.yes { color: var(--ink); }
 .note { margin-top: 16px; font-size: 15px; color: var(--soft); }
 
+/* Pages people find by searching: For Mac, For Windows and the comparisons */
+.demo.still { min-height: 0; padding: 48px 0 20px; } .still .typed { cursor: default; } .still .row { cursor: default; }
+.guide { background: #fff; padding: 40px 0 50px; } .guide .lead { max-width: 36em; margin-top: 18px; } .guide a:not(.siri):not(.btn) { text-underline-offset: 3px; }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px 48px; margin-top: 40px; } .trio p { margin-top: 10px; color: var(--soft); } .trio b { font-weight: 600; color: var(--ink); }
+.next { padding: 0 0 40px; } .next .siri { background: var(--paper); } .siri + .siri { margin-top: 14px; }
+
 .price { padding: 100px 0 40px; background: #fff; }
 .passes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; text-align: left; }
 .pass { display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 4vw, 48px); border-radius: 48px; background: #d9e9f6; } .pass.mac { background: var(--ink); color: #fff; } .getit .pass.windows { background: #fff; }
@@ -161,7 +167,7 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; lis
 footer { position: relative; overflow: clip; min-height: 100vh; min-height: 100svh; margin-top: -2px; padding: 104px clamp(20px, 3vw, 44px) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; background: var(--ink); color: #fff; }
 footer > * { position: relative; } .ends { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 36px 60px; }
 footer h2 { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.02; max-width: 9em; } footer .press { margin: 28px 0 20px; font-size: 26px; } footer .key { color: var(--ink); } .ends p { color: #c9d3e6; font-size: 17px; }
-footer nav { display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 18px; color: #c9d3e6; } footer nav a { padding: 10px 0; text-decoration: none; } footer nav a:hover { color: #fff; text-decoration: underline; }
+footer nav { max-width: 500px; display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 18px; color: #c9d3e6; } footer nav a { padding: 10px 0; text-decoration: none; } footer nav a:hover { color: #fff; text-decoration: underline; }
 .giant { container-type: inline-size; height: calc((100vw - 2 * clamp(20px, 3vw, 44px)) / 5.4); } .giant b { display: block; font: 500 calc(100cqw / 5.95)/1 var(--head); letter-spacing: -.045em; text-align: center; white-space: nowrap; }
 .shine { position: absolute; left: -10%; right: -10%; bottom: -16vw; height: 30vw; border-radius: 50%; filter: blur(70px); opacity: .8; background: linear-gradient(90deg, #6cc4ff, #b69cff 28%, #ff9ecb 52%, #ff8a4c 76%, #ffd873); animation: sway 14s ease-in-out infinite alternate; }
 @keyframes sway { from { transform: translateX(-7%) scaleY(.85); } to { transform: translateX(7%) scaleY(1.15); } }
